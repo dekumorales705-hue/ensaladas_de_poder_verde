@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ensaladas de Poder Verde</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --verde-principal:#0f5c2e;
+    --verde-claro:#3fa34d;
+    --verde-fondo:#f4fff6;
+    --blanco:#ffffff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,var(--verde-fondo),#e8ffe9);
+    overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+    background:var(--verde-principal);
+    color:white;
+    padding:20px;
+    text-align:center;
+    position:relative;
+}
+
+header img{
+    width:140px;
+    animation:flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0px);}
+}
+
+header h1{
+    margin-top:10px;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+header p{
+    font-size:14px;
+    opacity:0.9;
+}
+
+/* BOTONES */
+.redes{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:50px 20px;
+}
+
+.card{
+    background:var(--blanco);
+    width:200px;
+    height:200px;
+    border-radius:20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    cursor:pointer;
+    transition:0.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(45deg,var(--verde-claro),var(--verde-principal));
+    top:100%;
+    left:0;
+    transition:0.4s;
+    z-index:0;
+}
+
+.card:hover::before{
+    top:0;
+}
+
+.card h3{
+    z-index:1;
+    font-weight:600;
+    color:var(--verde-principal);
+    transition:0.4s;
+}
+
+.card:hover h3{
+    color:white;
+}
+
+/* SECCIONES */
+.seccion{
+    display:none;
+    padding:40px 20px;
+    text-align:center;
+    animation:fade 0.5s ease-in-out;
+}
+
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.seccion h2{
+    color:var(--verde-principal);
+    margin-bottom:15px;
+}
+
+button{
+    background:var(--verde-principal);
+    color:white;
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:15px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:var(--verde-claro);
+}
+
+/* FOOTER */
+footer{
+    background:var(--verde-principal);
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="logo.jpg" alt="Logo Ensaladas de Poder Verde">
+    <h1>ENSALADAS DE PODER VERDE</h1>
+    <p>Comida real, poder real</p>
+</header>
+
+<section class="redes">
+
+    <div class="card" onclick="mostrar('instagram')">
+        <h3>Instagram</h3>
+    </div>
+
+    <div class="card" onclick="mostrar('tiktok')">
+        <h3>TikTok</h3>
+    </div>
+
+    <div class="card" onclick="mostrar('facebook')">
+        <h3>Facebook</h3>
+    </div>
+
+    <div class="card" onclick="abrirLocal3D()">
+        <h3>Local 3D</h3>
+    </div>
+
+    <div class="card" onclick="abrirPresentacion()">
+        <h3>Presentación</h3>
+    </div>
+
+    <div class="card" onclick="mostrar('contacto')">
+        <h3>Contacto</h3>
+    </div>
+
+</section>
+
+<!-- SECCIONES -->
+
+<div id="instagram" class="seccion">
+    <h2>Síguenos en Instagram</h2>
+    <p>@ENSALADAS_PODER_VERDE</p>
+    <button onclick="cerrar()">Cerrar</button>
+</div>
+
+<div id="tiktok" class="seccion">
+    <h2>Encuéntranos en TikTok</h2>
+    <p>@Ensalada.de.Poderes.Verdes.</p>
+    <button onclick="cerrar()">Cerrar</button>
+</div>
+
+<div id="facebook" class="seccion">
+    <h2>Facebook Oficial</h2>
+    <p>Ensaladas de poder</p>
+    <button onclick="cerrar()">Cerrar</button>
+</div>
+
+<div id="contacto" class="seccion">
+    <h2>Contacto</h2>
+    <p>Correo: ensaladasdepoderverde@gmail.com</p>
+    <button onclick="cerrar()">Cerrar</button>
+</div>
+
+<footer>
+    © 2026 Ensaladas de Poder Verde | Microempresa Saludable
+</footer>
+
+<script>
+function mostrar(id){
+    cerrar();
+    document.getElementById(id).style.display="block";
+    window.scrollTo({top:document.getElementById(id).offsetTop, behavior:"smooth"});
+}
+
+function cerrar(){
+    let secciones=document.querySelectorAll(".seccion");
+    secciones.forEach(sec=>sec.style.display="none");
+}
+
+function abrirLocal3D(){
+    window.open("https://home.by.me/en/project/eac2477842b37da5ac0d8a5/ensaldas?open_planner=true", "_blank");
+}
+
+function abrirPresentacion(){
+    window.open("https://gamma.app/docs/Ensalada-de-Poderes-Verdes-6z9hotu71cjvlg8", "_blank");
+}
+</script>
+
+</body>
+</html>
